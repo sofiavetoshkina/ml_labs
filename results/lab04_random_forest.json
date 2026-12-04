@@ -1,0 +1,443 @@
+{
+  "lab": 4,
+  "algorithm": "Случайный лес",
+  "tasks": {
+    "classification": {
+      "dataset": "Yeast",
+      "split": {
+        "seed": 42,
+        "train": 1188,
+        "test": 296
+      },
+      "cv": [
+        {
+          "config": {
+            "label": "30 деревьев, √p",
+            "params": {
+              "n_estimators": 30,
+              "max_features": "sqrt"
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            0.9979381443298969,
+            1.0,
+            0.997979797979798
+          ],
+          "valid_folds": [
+            0.4953271028037383,
+            0.45933014354066987,
+            0.5615763546798029
+          ],
+          "train_mean": 0.9986393141032316,
+          "cv_mean": 0.5054112003414036,
+          "cv_sd": 0.04234649682826122
+        },
+        {
+          "config": {
+            "label": "60 деревьев, √p",
+            "params": {
+              "n_estimators": 60,
+              "max_features": "sqrt"
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "valid_folds": [
+            0.4666666666666667,
+            0.4927536231884058,
+            0.5658536585365853
+          ],
+          "train_mean": 1.0,
+          "cv_mean": 0.508424649463886,
+          "cv_sd": 0.04198174712456131
+        },
+        {
+          "config": {
+            "label": "30 деревьев, все признаки",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            1.0,
+            0.9937629937629938,
+            0.9959514170040485
+          ],
+          "valid_folds": [
+            0.5161290322580645,
+            0.5116279069767442,
+            0.5662100456621004
+          ],
+          "train_mean": 0.9965714702556808,
+          "cv_mean": 0.5313223282989697,
+          "cv_sd": 0.02473768581613627
+        },
+        {
+          "config": {
+            "label": "Глубина 6",
+            "params": {
+              "n_estimators": 30,
+              "max_features": "sqrt",
+              "max_depth": 6
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            0.5674931129476584,
+            0.6424870466321243,
+            0.47023809523809523
+          ],
+          "valid_folds": [
+            0.3583815028901734,
+            0.4540540540540541,
+            0.28378378378378377
+          ],
+          "train_mean": 0.5600727516059593,
+          "cv_mean": 0.36540644690933705,
+          "cv_sd": 0.06968980610932042
+        },
+        {
+          "config": {
+            "label": "Лист от 6",
+            "params": {
+              "n_estimators": 30,
+              "max_features": "sqrt",
+              "min_samples_leaf": 6
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            0.7159904534606205,
+            0.7572815533980582,
+            0.6943765281173594
+          ],
+          "valid_folds": [
+            0.4807692307692308,
+            0.4444444444444444,
+            0.48128342245989303
+          ],
+          "train_mean": 0.7225495116586793,
+          "cv_mean": 0.46883236589118943,
+          "cv_sd": 0.017246142228396853
+        }
+      ],
+      "test": [
+        {
+          "variant": "baseline",
+          "config": {
+            "label": "30 деревьев, √p",
+            "params": {
+              "n_estimators": 30,
+              "max_features": "sqrt"
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "F1": 0.4968152866242038,
+            "Precision": 0.65,
+            "Recall": 0.4020618556701031,
+            "Balanced accuracy": 0.6482671087395742,
+            "ROC-AUC": 0.7896699994819458
+          }
+        },
+        {
+          "variant": "tuned",
+          "config": {
+            "label": "30 деревьев, все признаки",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "F1": 0.4968944099378882,
+            "Precision": 0.625,
+            "Recall": 0.41237113402061853,
+            "Balanced accuracy": 0.6458840594726208,
+            "ROC-AUC": 0.7620059058177485
+          }
+        },
+        {
+          "variant": "own",
+          "config": {
+            "label": "30 деревьев, √p",
+            "params": {
+              "n_estimators": 30,
+              "max_features": "sqrt"
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "F1": 0.4691358024691358,
+            "Precision": 0.5846153846153846,
+            "Recall": 0.3917525773195876,
+            "Balanced accuracy": 0.6280370926798943,
+            "ROC-AUC": 0.781381132466456
+          }
+        },
+        {
+          "variant": "own_tuned",
+          "config": {
+            "label": "30 деревьев, все признаки",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "F1": 0.4779874213836478,
+            "Precision": 0.6129032258064516,
+            "Recall": 0.3917525773195876,
+            "Balanced accuracy": 0.6355747811221054,
+            "ROC-AUC": 0.7650365228202869
+          }
+        }
+      ]
+    },
+    "regression": {
+      "dataset": "Sephora",
+      "split": {
+        "seed": 42,
+        "train": 6797,
+        "test": 1697
+      },
+      "cv": [
+        {
+          "config": {
+            "label": "30 деревьев, все признаки",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            13.268040801501273,
+            14.148867974951855,
+            14.299807350677483
+          ],
+          "valid_folds": [
+            19.135940119527742,
+            19.1792449453953,
+            18.504832829510324
+          ],
+          "train_mean": 13.90557204237687,
+          "cv_mean": 18.94000596481112,
+          "cv_sd": 0.30822131686122345
+        },
+        {
+          "config": {
+            "label": "60 деревьев, все признаки",
+            "params": {
+              "n_estimators": 60,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            13.243417838363065,
+            14.039952468093036,
+            14.215962810189907
+          ],
+          "valid_folds": [
+            19.12831486099153,
+            19.05648381383238,
+            18.50272861140983
+          ],
+          "train_mean": 13.833111038882002,
+          "cv_mean": 18.89584242874458,
+          "cv_sd": 0.27951598626747604
+        },
+        {
+          "config": {
+            "label": "40% признаков",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 0.4
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            13.271349212388618,
+            14.120945766521118,
+            14.330115785723564
+          ],
+          "valid_folds": [
+            19.158967269764698,
+            19.103278319489384,
+            18.45646892813548
+          ],
+          "train_mean": 13.907470254877765,
+          "cv_mean": 18.906238172463187,
+          "cv_sd": 0.3188464569381631
+        },
+        {
+          "config": {
+            "label": "Глубина 12",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0,
+              "max_depth": 12
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            17.162202407208675,
+            17.721694603039836,
+            18.038602901092453
+          ],
+          "valid_folds": [
+            20.673555567243053,
+            20.00241662140764,
+            19.334790952479157
+          ],
+          "train_mean": 17.640833303780322,
+          "cv_mean": 20.003587713709948,
+          "cv_sd": 0.546548992637053
+        },
+        {
+          "config": {
+            "label": "Лист от 5",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0,
+              "min_samples_leaf": 5
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            17.32744166850653,
+            17.831951377031718,
+            18.440029116602453
+          ],
+          "valid_folds": [
+            19.703580125476236,
+            20.122229312921803,
+            19.270531958274223
+          ],
+          "train_mean": 17.8664740540469,
+          "cv_mean": 19.69878046555742,
+          "cv_sd": 0.3477205521007962
+        },
+        {
+          "config": {
+            "label": "40% признаков и лист от 3",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 0.4,
+              "min_samples_leaf": 3
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "train_folds": [
+            16.918834034380364,
+            17.194629668299307,
+            17.66225826627763
+          ],
+          "valid_folds": [
+            19.605049702188047,
+            19.564635947040237,
+            19.006593137364625
+          ],
+          "train_mean": 17.258573989652433,
+          "cv_mean": 19.392092928864304,
+          "cv_sd": 0.2730883676712336
+        }
+      ],
+      "test": [
+        {
+          "variant": "baseline",
+          "config": {
+            "label": "30 деревьев, все признаки",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "MAE": 17.389238704733458,
+            "RMSE": 34.728906524844874,
+            "R²": 0.5046004681376663
+          }
+        },
+        {
+          "variant": "tuned",
+          "config": {
+            "label": "60 деревьев, все признаки",
+            "params": {
+              "n_estimators": 60,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "MAE": 17.401936923438274,
+            "RMSE": 34.71448349154584,
+            "R²": 0.5050118649222897
+          }
+        },
+        {
+          "variant": "own",
+          "config": {
+            "label": "30 деревьев, все признаки",
+            "params": {
+              "n_estimators": 30,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "MAE": 17.374868812969346,
+            "RMSE": 35.077698725164865,
+            "R²": 0.49459962405854974
+          }
+        },
+        {
+          "variant": "own_tuned",
+          "config": {
+            "label": "60 деревьев, все признаки",
+            "params": {
+              "n_estimators": 60,
+              "max_features": 1.0
+            },
+            "preprocessing": {},
+            "threshold": 0.5
+          },
+          "metrics": {
+            "MAE": 17.307138738713626,
+            "RMSE": 34.79671432294391,
+            "R²": 0.5026640555780667
+          }
+        }
+      ]
+    }
+  }
+}
